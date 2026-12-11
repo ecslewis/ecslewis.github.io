@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two-Stage CMOS Folded Cascode Amplifier &mdash; Ella Lewis</title>
+<title>Telescopic Cascode Op Amp, GF180MCU &mdash; Ella Lewis</title>
 <link rel="stylesheet" href="style.css">
 <noscript><style>
   /* JavaScript off: show everything immediately, no animation */
@@ -31,17 +31,17 @@
 
   <section class="hero" style="padding-bottom:24px">
     <a class="back" href="projects.html">&larr; back to projects</a>
-    <span class="kicker">Analog IC Design &middot; Full Custom &middot; In Progress</span>
-    <h1 style="font-size:clamp(1.8rem,4vw,2.7rem)">Two-Stage CMOS Folded Cascode Amplifier</h1>
-    <p class="lead">Full-custom two-stage CMOS operational amplifier with a folded-cascode input stage, designed on the GlobalFoundries 180&nbsp;nm open PDK for submission to a Tiny Tapeout shuttle.</p>
+    <span class="kicker">Analog IC Design &middot; Full Custom &middot; Tiny Tapeout GF26c</span>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.7rem)">Telescopic Cascode Op Amp on GF180MCU</h1>
+    <p class="lead">A single-stage telescopic cascode op amp designed, laid out and verified on the GlobalFoundries 180&nbsp;nm open PDK, then submitted for fabrication on the Tiny Tapeout GF26c shuttle. 102&nbsp;dB of gain in one stage, on 0.25&nbsp;mW. Built with Qasim Ebsim for ECE&nbsp;298A.</p>
   </section>
 
   <section class="tight">
     <div class="spec-strip">
-      <div class="spec"><div class="k">Process</div><div class="v">GF180MCU</div></div>
-      <div class="spec"><div class="k">Topology</div><div class="v">Folded cascode</div></div>
-      <div class="spec"><div class="k">Stages</div><div class="v">2</div></div>
-      <div class="spec"><div class="k">Status</div><div class="v">In progress</div></div>
+      <div class="spec"><div class="k">DC gain</div><div class="v">102 dB</div></div>
+      <div class="spec"><div class="k">GBW (2 pF)</div><div class="v">17 MHz</div></div>
+      <div class="spec"><div class="k">Phase margin</div><div class="v">70&deg; / 87&deg;</div></div>
+      <div class="spec"><div class="k">Offset &sigma;</div><div class="v">&asymp; 1.1 mV</div></div>
     </div>
   </section>
 
@@ -49,37 +49,84 @@
     <div class="cols">
       <div>
         <div class="section-head">
-          <span class="idx">01</span><h2>Design</h2><span class="rule"></span>
+          <span class="idx">01</span><h2>Architecture</h2><span class="rule"></span>
         </div>
-        <p>Two-stage topology with a folded-cascode input stage. Devices are sized against open-loop gain, phase margin and bandwidth targets, with schematics captured in Xschem.</p>
+        <p>An NMOS input pair with a tail current source, cascoded on both sides, with a PMOS cascode current mirror as the load. Cascoding both sides multiplies the output resistance to about 570&nbsp;M&Omega;, which gives 102&nbsp;dB of gain in a single stage.</p>
+        <p>Single stage was chosen on purpose. On Tiny Tapeout the output drives the pad, analog mux and probe, about 10 to 15&nbsp;pF. That load becomes the dominant pole, so no compensation capacitor is needed and a heavier load only adds phase margin: 70&deg; at 2&nbsp;pF, 87&deg; at 15&nbsp;pF. A two-stage amp would lose margin under the same load. The trade-off is output swing (0.47 to 3.06&nbsp;V) and no resistive drive.</p>
+        <p>A self-biased generator makes all the tail and cascode bias voltages from one external 30&nbsp;&micro;A reference, so the design needs only four analog pins.</p>
+        <figure>
+          <div class="zoomview">
+            <div class="zoomctl"><button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="reset" aria-label="Reset view">reset</button></div>
+            <span class="zoomhint">drag to pan &middot; ctrl/&#8984; + scroll to zoom</span>
+            <img src="images/opamp-sch-core.png" alt="Xschem schematic of the telescopic cascode core with matched dummy transistors">
+          </div>
+          <figcaption>Amplifier core schematic: input pair, NMOS and PMOS cascodes, PMOS mirror load, tail, and the dummy transistors that match the layout.</figcaption>
+        </figure>
 
         <div class="section-head" style="margin-top:48px">
-          <span class="idx">02</span><h2>Toolchain</h2><span class="rule"></span>
+          <span class="idx">02</span><h2>Layout</h2><span class="rule"></span>
         </div>
+        <p>Laid out full custom in Magic on metal1 to metal4 (metal5 is reserved by Tiny Tapeout). The analog techniques that matter for offset were applied to every matched pair:</p>
         <table class="spec-table">
-          <tr><td>PDK</td><td>GlobalFoundries 180 nm, GF180MCU open PDK</td></tr>
-          <tr><td>Schematic</td><td>Xschem</td></tr>
-          <tr><td>Simulation</td><td>Ngspice, DC, AC and transient sweeps</td></tr>
-          <tr><td>Layout</td><td>Magic</td></tr>
-          <tr><td>Verification</td><td>DRC and LVS against the foundry rule deck</td></tr>
-          <tr><td>Target</td><td>Tiny Tapeout shuttle</td></tr>
+          <tr><td>Common centroid</td><td>Input pair and mirror interleaved ABBAABBA on a shared source strip; cascode pairs as AA&nbsp;BBBB&nbsp;AA with off dummies between halves</td></tr>
+          <tr><td>Dummies</td><td>Off fingers at every row end so each real finger has identical neighbours</td></tr>
+          <tr><td>Symmetry</td><td>Rows stacked in schematic order, mirror-symmetric metal3 routing about the centre line</td></tr>
+          <tr><td>Decoupling</td><td>17.5&nbsp;pF on chip: 12.1&nbsp;pF NMOS gate-oxide caps, 4.9&nbsp;pF from the stacked M3/M4 power grid, 0.5&nbsp;pF MOM cap</td></tr>
+          <tr><td>Isolation</td><td>Guard ring around every device for stable body potential and latch-up protection</td></tr>
         </table>
+        <figure>
+          <span class="shot"><img src="images/opamp-layout-tile.png" alt="Full 1x2 Tiny Tapeout tile layout showing the power grid, decoupling capacitors and the op amp core"></span>
+          <figcaption>Full 1&times;2 tile: M3/M4 power grid, MOS and MOM decaps, and the amplifier near the analog pins.</figcaption>
+        </figure>
+        <figure>
+          <span class="shot"><img src="images/opamp-layout-core.png" alt="Layout of the bias generator and the interdigitated telescopic cascode core"></span>
+          <figcaption>Bias generator (left) and interdigitated amplifier core (right), symmetric about x&nbsp;=&nbsp;62.93&nbsp;&micro;m.</figcaption>
+        </figure>
 
         <div class="section-head" style="margin-top:48px">
-          <span class="idx">03</span><h2>Status</h2><span class="rule"></span>
+          <span class="idx">03</span><h2>Verification</h2><span class="rule"></span>
         </div>
-        <p>Device sizing and schematic capture in progress. Simulation results and layout go here once they are done.</p>
+        <p>DRC clean, LVS clean (Netgen, &ldquo;circuits match uniquely&rdquo;), antenna clean, and passing the Tiny Tapeout precheck in CI. Parasitic extraction from the layout moved the results by under 2%:</p>
+        <table class="spec-table">
+          <tr><td></td><td>Schematic &rarr; post-layout (2&nbsp;pF)</td></tr>
+          <tr><td>DC gain</td><td>102.4 &rarr; 102.1&nbsp;dB</td></tr>
+          <tr><td>GBW</td><td>17.28 &rarr; 17.03&nbsp;MHz (&minus;1.5%)</td></tr>
+          <tr><td>Phase margin</td><td>72.0&deg; &rarr; 70.8&deg;</td></tr>
+        </table>
+        <figure>
+          <span class="shot"><img src="images/opamp-bode.png" alt="Open-loop gain and phase for 2 pF and 15 pF loads"></span>
+          <figcaption>Heavier load moves GBW away from the internal poles, so phase margin rises from 71&deg; to 87&deg;.</figcaption>
+        </figure>
+        <p>For offset, each transistor got an independent Pelgrom threshold shift (A<sub>VT</sub> = 5&nbsp;mV&middot;&micro;m), since the PDK&rsquo;s ngspice models apply mismatch per model rather than per device. 100 runs gave &sigma; = 1.08&nbsp;mV, matching an independent run at 1.17&nbsp;mV.</p>
+        <figure>
+          <span class="shot"><img src="images/opamp-mc-offset.png" alt="Histogram of input offset over 100 Monte Carlo runs"></span>
+          <figcaption>99.7% of chips are expected within about &plusmn;3.2&nbsp;mV.</figcaption>
+        </figure>
+
+        <div class="section-head" style="margin-top:48px">
+          <span class="idx">04</span><h2>Bench test plan</h2><span class="rule"></span>
+        </div>
+        <p>On the Tiny Tapeout demo board as a unity-gain buffer, biased with an 84.5&nbsp;k&Omega; resistor into ua[3]:</p>
+        <table class="spec-table">
+          <tr><td>Bias</td><td>ua[3] &asymp; 0.78&nbsp;V, supply &asymp; 75&nbsp;&micro;A</td></tr>
+          <tr><td>DC tracking</td><td>Output follows input 1:1 from 0.4 to 2.3&nbsp;V</td></tr>
+          <tr><td>Offset</td><td>Within &plusmn;3.6&nbsp;mV at 1.2&nbsp;V</td></tr>
+          <tr><td>Step response</td><td>50&nbsp;mV step, &asymp; 150&nbsp;ns rise, no ringing</td></tr>
+        </table>
       </div>
       <aside>
         <div class="panel">
           <h3 style="margin-top:0">At a glance</h3>
           <table class="spec-table">
-            <tr><td>Role</td><td>Schematic, simulation, layout</td></tr>
-            <tr><td>Timeline</td><td>Sept 2026, ongoing</td></tr>
-            <tr><td>Process</td><td>GF180MCU, 180 nm</td></tr>
-            <tr><td>Tools</td><td>Xschem, Ngspice, Magic</td></tr>
-            <tr><td>Verification</td><td>DRC, LVS</td></tr>
-            <tr><td>Target</td><td>Tiny Tapeout shuttle</td></tr>
+            <tr><td>Team</td><td>Ella Lewis, Qasim Ebsim</td></tr>
+            <tr><td>Course</td><td>ECE 298A, Fall 2026</td></tr>
+            <tr><td>My role</td><td>Amplifier core design and layout, input pair matching, MOS decaps, post-layout and Monte Carlo verification, test plan</td></tr>
+            <tr><td>Process</td><td>GF180MCU, 180&nbsp;nm, 3.3&nbsp;V</td></tr>
+            <tr><td>Area</td><td>1&times;2 analog tile</td></tr>
+            <tr><td>Power</td><td>75&nbsp;&micro;A, 0.25&nbsp;mW</td></tr>
+            <tr><td>Tools</td><td>Xschem, Ngspice, Magic, Netgen, KLayout</td></tr>
+            <tr><td>Status</td><td>Submitted, Tiny Tapeout GF26c</td></tr>
+            <tr><td>Source</td><td><a href="https://github.com/ecslewis/ttgf-ece298-analog-op-amp" target="_blank" rel="noopener">GitHub &#8599;</a></td></tr>
           </table>
         </div>
       </aside>
