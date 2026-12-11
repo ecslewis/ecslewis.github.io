@@ -41,111 +41,56 @@
         <li data-g="poly"><i style="background:#e0453c"></i>Poly</li>
         <li data-g="active"><i style="background:#3fbf6f"></i>Active</li>
         <li data-g="sub"><i style="background:#3a4651"></i>Substrate</li>
-        <li class="tour-scale">vertical scale exaggerated</li>
       </ul>
     </div>
 
     <div class="tour-steps">
       <article class="tour-step tour-intro" data-step="0">
-        <a class="back" href="projects.html">&larr; back to projects</a>
-        <span class="kicker">Analog IC Design &middot; Full Custom &middot; Tiny Tapeout GF26c</span>
-        <h1>Telescopic Cascode Op Amp on GF180MCU</h1>
-        <p class="lead">A single-stage telescopic cascode op amp designed, laid out and verified on the GlobalFoundries 180&nbsp;nm open PDK, then submitted for fabrication on the Tiny Tapeout GF26c shuttle.</p>
-        <span class="tour-cue">scroll to take it apart</span>
+        <a class="back" href="projects.html">&larr; projects</a>
+        <h1>Telescopic Cascode Op Amp</h1>
+        <p>GF180MCU, 3.3&nbsp;V. Submitted on Tiny Tapeout GF26c.</p>
       </article>
-
       <article class="tour-step" data-step="1">
-        <span class="idx">Headline numbers</span>
-        <h3>102&nbsp;dB in one stage, on 0.25&nbsp;mW</h3>
-        <div class="tour-kpis">
-          <div><span>DC gain</span><b>102 dB</b></div>
-          <div><span>GBW (2 pF)</span><b>17 MHz</b></div>
-          <div><span>Phase margin</span><b>70&deg; / 87&deg;</b></div>
-          <div><span>Offset &sigma;</span><b>&asymp; 1.1 mV</b></div>
-        </div>
-        <p>Phase margin at 2&nbsp;pF and 15&nbsp;pF loads. Offset from a Monte Carlo run with Pelgrom mismatch.</p>
+        <dl class="tour-kpis">
+          <div><dt>DC gain</dt><dd>102 dB</dd></div>
+          <div><dt>GBW, 2 pF</dt><dd>17 MHz</dd></div>
+          <div><dt>Phase margin</dt><dd>70&deg; / 87&deg;</dd></div>
+          <div><dt>Offset &sigma;</dt><dd>1.1 mV</dd></div>
+        </dl>
       </article>
-
       <article class="tour-step" data-step="2">
-        <span class="idx">00 / The tile</span>
-        <h3>The submitted GDS, layer by layer</h3>
-        <p>Silicon at the bottom, then active and poly for the transistors, then four metal layers. Everything here is extruded from the final GDS.</p>
-        <table class="spec-table">
-          <tr><td>Tile</td><td>1&times;2 analog, 346 &times; 325&nbsp;&micro;m</td></tr>
-          <tr><td>Process</td><td>GF180MCU, 3.3&nbsp;V</td></tr>
-          <tr><td>Layers</td><td>Active, Poly, M1 to M4</td></tr>
-          <tr><td>Analog pins</td><td>4</td></tr>
-        </table>
+        <h3>Layers</h3>
+        <p>From the submitted GDS. 346 &times; 325&nbsp;&micro;m.</p>
       </article>
-
       <article class="tour-step" data-step="3">
-        <span class="idx">01 / Power</span>
-        <h3>M3 and M4 power grid</h3>
-        <p>Tiny Tapeout brings VDPWR and VGND in on vertical M4 straps in the middle of the tile. Meshes on M3 and M4 spread them over the whole area, so every block is a short hop from both rails. The overlap between the two meshes also adds supply decoupling.</p>
-        <table class="spec-table">
-          <tr><td>Layers</td><td>M3, M4</td></tr>
-          <tr><td>Supply</td><td>3.3&nbsp;V</td></tr>
-          <tr><td>Grid capacitance</td><td>&asymp; 4.9&nbsp;pF</td></tr>
-        </table>
+        <h3>Power</h3>
+        <p>VDPWR and VGND on an M3/M4 mesh.</p>
+        <dl class="tour-dl"><div><dt>Grid capacitance</dt><dd>4.9 pF</dd></div></dl>
       </article>
-
       <article class="tour-step" data-step="4">
-        <span class="idx">02 / Pins</span>
-        <h3>Four analog pins</h3>
-        <p>The analog pads sit on the bottom edge on M4. Each drops to M3 and runs to the amplifier core or the bias generator.</p>
-        <table class="spec-table">
-          <tr><td>ua[0]</td><td>vin_p</td></tr>
-          <tr><td>ua[1]</td><td>vin_n</td></tr>
-          <tr><td>ua[2]</td><td>vout</td></tr>
-          <tr><td>ua[3]</td><td>vbias_in, 30&nbsp;&micro;A reference</td></tr>
-        </table>
+        <h3>Pins</h3>
+        <p>Four analog pads on the bottom edge.</p>
+        <dl class="tour-dl"><div><dt>ua[0..3]</dt><dd>vin_p, vin_n, vout, vbias_in</dd></div></dl>
       </article>
-
       <article class="tour-step" data-step="5">
-        <span class="idx">03 / Decoupling</span>
-        <h3>17.5&nbsp;pF on the supply</h3>
-        <p>Three NMOS capacitors use gate oxide for the most capacitance per area. Next to them, a MOM capacitor of interleaved fingers on M1 to M4 adds a little more, and the power grid adds the rest.</p>
-        <table class="spec-table">
-          <tr><td>MOS decap</td><td>12.1&nbsp;pF</td></tr>
-          <tr><td>Grid</td><td>4.9&nbsp;pF</td></tr>
-          <tr><td>MOM decap</td><td>0.5&nbsp;pF</td></tr>
-          <tr><td>Total</td><td>17.5&nbsp;pF</td></tr>
-        </table>
+        <h3>Decoupling</h3>
+        <p>17.5&nbsp;pF on the supply.</p>
+        <dl class="tour-dl"><div><dt>MOS</dt><dd>12.1 pF</dd></div><div><dt>Grid</dt><dd>4.9 pF</dd></div><div><dt>MOM</dt><dd>0.5 pF</dd></div></dl>
       </article>
-
       <article class="tour-step" data-step="6">
-        <span class="idx">04 / Bias</span>
-        <h3>Bias generator</h3>
-        <p>One external 30&nbsp;&micro;A reference comes in on ua[3]. A 4:1 mirror splits it into 7.5&nbsp;&micro;A branches that set the cascode bias voltages, and a 1:1 copy sets the tail current.</p>
-        <table class="spec-table">
-          <tr><td>Reference</td><td>30&nbsp;&micro;A</td></tr>
-          <tr><td>Branch current</td><td>7.5&nbsp;&micro;A</td></tr>
-          <tr><td>vbias_1 (PMOS cascodes)</td><td>1.62&nbsp;V</td></tr>
-          <tr><td>vbias_2 (NMOS cascodes)</td><td>1.82&nbsp;V</td></tr>
-        </table>
+        <h3>Bias</h3>
+        <p>One 30&nbsp;&micro;A reference, 4:1 mirror.</p>
+        <dl class="tour-dl"><div><dt>vbias_1</dt><dd>1.62 V</dd></div><div><dt>vbias_2</dt><dd>1.82 V</dd></div></dl>
       </article>
-
       <article class="tour-step" data-step="7">
-        <span class="idx">05 / Core</span>
-        <h3>Amplifier core, five rows</h3>
-        <p>Each matched pair shares a row. The mirror and input pair are interdigitated ABBA with dummies at both ends, so gradients across the row cancel. PMOS rows sit in the n-well at the top.</p>
-        <table class="spec-table">
-          <tr><td>Rows, top down</td><td>Mirror, PMOS cascodes, NMOS cascodes, input pair, tail</td></tr>
-          <tr><td>Tail current</td><td>30&nbsp;&micro;A</td></tr>
-          <tr><td>DC gain</td><td>102&nbsp;dB</td></tr>
-          <tr><td>Offset &sigma; (Monte Carlo)</td><td>&asymp; 1.1&nbsp;mV</td></tr>
-        </table>
+        <h3>Core</h3>
+        <p>Five rows. Matched pairs interdigitated with dummies.</p>
+        <dl class="tour-dl"><div><dt>Tail</dt><dd>30 &micro;A</dd></div></dl>
       </article>
-
       <article class="tour-step" data-step="8">
-        <span class="idx">06 / Submitted</span>
-        <h3>Back together</h3>
-        <p>DRC and LVS clean, checked post-layout, and submitted on the Tiny Tapeout GF26c shuttle.</p>
-        <table class="spec-table">
-          <tr><td>Power</td><td>75&nbsp;&micro;A, 0.25&nbsp;mW</td></tr>
-          <tr><td>GBW</td><td>17&nbsp;MHz at 2&nbsp;pF</td></tr>
-          <tr><td>Status</td><td>Submitted, GF26c</td></tr>
-        </table>
+        <h3>Submitted</h3>
+        <p>DRC and LVS clean.</p>
+        <dl class="tour-dl"><div><dt>Power</dt><dd>0.25 mW</dd></div></dl>
       </article>
     </div>
   </section>
