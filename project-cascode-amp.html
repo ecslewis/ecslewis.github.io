@@ -75,8 +75,12 @@
           <tr><td>Isolation</td><td>Guard ring around every device for stable body potential and latch-up protection</td></tr>
         </table>
         <figure>
-          <span class="shot"><img src="images/opamp-layout-tile.png" alt="Full 1x2 Tiny Tapeout tile layout showing the power grid, decoupling capacitors and the op amp core"></span>
-          <figcaption>Full 1&times;2 tile: M3/M4 power grid, MOS and MOM decaps, and the amplifier near the analog pins.</figcaption>
+          <div class="zoomview">
+            <div class="zoomctl"><button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="reset" aria-label="Reset view">reset</button></div>
+            <span class="zoomhint">drag to pan &middot; ctrl/&#8984; + scroll to zoom</span>
+            <img src="images/opamp-gds-full.jpg" alt="Render of the submitted GDS for the full 1x2 Tiny Tapeout tile">
+          </div>
+          <figcaption>Submitted GDS, full 1&times;2 tile (346 &times; 325&nbsp;&micro;m): M3/M4 power grid, MOS and MOM decaps at centre left, bias generator and amplifier core at bottom right.</figcaption>
         </figure>
         <figure>
           <span class="shot"><img src="images/opamp-layout-core.png" alt="Layout of the bias generator and the interdigitated telescopic cascode core"></span>
