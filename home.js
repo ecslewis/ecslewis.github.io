@@ -28,6 +28,7 @@
     return viewer().then(function () {
       var mv = document.createElement('model-viewer');
       mv.setAttribute('src', glb);
+      if (host.hasAttribute('data-explode')) mv.setAttribute('animation-name', 'explode');   // scrubbed by scroll, never autoplays
       mv.setAttribute('camera-orbit', orbit);
       mv.setAttribute('interaction-prompt', 'none');
       mv.setAttribute('environment-image', 'neutral');
@@ -56,7 +57,6 @@
   var slides = Array.prototype.slice.call(document.querySelectorAll('.h-slide'));
   var countEl = document.querySelector('.h-count');
   var barEl = document.querySelector('.h-bar i');
-  var bode = document.querySelector('.h-slide-bode');
   var iv = null;   // research slide now animates itself (iv-anim.js)
   var work = document.querySelector('.h-work-body');
   var slideMV = {};
@@ -70,7 +70,7 @@
       var glb = s.getAttribute('data-glb');
       if (!glb) return;
       var r = s.getAttribute('data-radius') || '90%';
-      makeViewer(s, glb, '-25deg 60deg ' + r).then(function (mv) { slideMV[s.getAttribute('data-i')] = { mv: mv, r: r }; });
+      makeViewer(s, glb, '-25deg 60deg ' + r).then(function (mv) { slideMV[s.getAttribute('data-i')] = { mv: mv, r: r, explode: s.hasAttribute('data-explode') }; });
     });
   }, { rootMargin: '600px 0px' }).observe(work);
 
@@ -120,8 +120,13 @@
       if (barEl) barEl.style.width = (((idx + q) / chapters.length) * 100).toFixed(2) + '%';
 
       var s = slideMV[idx];
-      if (s) s.mv.cameraOrbit = (-40 + q * 160 + secs * 4).toFixed(2) + 'deg ' + (62 - q * 14).toFixed(2) + 'deg ' + s.r;
-      if (bode && idx === 3) bode.style.setProperty('--draw', String(Math.max(0, 1 - q * 1.6)));
+      if (s && s.explode) {
+        // chip: metal layers lift apart as the chapter scrolls past, then hold
+        var e = Math.min(1, Math.max(0, (q - 0.08) / 0.6));
+        e = e * e * (3 - 2 * e);
+        s.mv.currentTime = e * 0.999;
+        s.mv.cameraOrbit = (-40 + q * 120 + secs * 4).toFixed(2) + 'deg ' + (60 + e * 12).toFixed(2) + 'deg ' + (88 + e * 22).toFixed(1) + '%';
+      } else if (s) s.mv.cameraOrbit = (-40 + q * 160 + secs * 4).toFixed(2) + 'deg ' + (62 - q * 14).toFixed(2) + 'deg ' + s.r;
       if (iv && idx === 4) {
         var sw = Math.min(1, Math.max(0, (q - 0.05) / 0.55));   // V_DS sweep across the plot
         iv.style.setProperty('--sweep', sw.toFixed(4));
