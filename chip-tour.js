@@ -31,26 +31,28 @@
 
   /* labels: GDS coordinates of the real blocks */
   var HS = [
-    { id: 'vgnd',  s: [1], x: 196.4, y: 250, l: 'metal4', t: 'VGND strap', left: true },
-    { id: 'vdpwr', s: [1], x: 262,   y: 250, l: 'metal4', t: 'VDPWR, M4 mesh' },
-    { id: 'm3m',   s: [1], x: 60,    y: 40,  l: 'metal3', t: 'M3 mesh' },
-    { id: 'ua0', s: [2], x: 327.3, y: 2, l: 'metal4', t: 'ua[0] vin_p' },
-    { id: 'ua1', s: [2], x: 283.6, y: 2, l: 'metal4', t: 'ua[1] vin_n', low: true },
-    { id: 'ua2', s: [2], x: 240.0, y: 2, l: 'metal4', t: 'ua[2] vout' },
-    { id: 'ua3', s: [2], x: 196.3, y: 2, l: 'metal4', t: 'ua[3] vbias_in', low: true },
-    { id: 'mos', s: [3], x: 188, y: 112, l: 'poly',   t: 'MOS decap, 3 × NMOS' },
-    { id: 'mom', s: [3], x: 188, y: 167, l: 'metal2', t: 'MOM decap, M1 to M4' },
-    { id: 'bias', s: [4], x: 262,   y: 56, l: 'poly', t: 'Bias generator', left: true },
-    { id: 'core', s: [4], x: 321.7, y: 69, l: 'poly', t: 'Amplifier core' },
-    { id: 'r1', s: [5], left: true, x: 289.4, y: 91, l: 'comp', t: 'PMOS mirror', xm: 'XM9 / XM10' },
-    { id: 'r2', s: [5], left: true, x: 289.4, y: 80, l: 'comp', t: 'PMOS cascodes', xm: 'XM2 / XM8' },
-    { id: 'r3', s: [5], left: true, x: 289.4, y: 69, l: 'comp', t: 'NMOS cascodes', xm: 'XM5 / XM4' },
-    { id: 'r4', s: [5], left: true, x: 289.4, y: 59, l: 'comp', t: 'Input pair', xm: 'XM7 / XM1' },
-    { id: 'r5', s: [5], left: true, x: 289.4, y: 47, l: 'comp', t: 'Tail', xm: 'XM3' }
+    { id: 'vgnd',  s: [3], x: 196.4, y: 250, l: 'metal4', t: 'VGND strap', left: true },
+    { id: 'vdpwr', s: [3], x: 262,   y: 250, l: 'metal4', t: 'VDPWR, M4 mesh' },
+    { id: 'm3m',   s: [3], x: 60,    y: 40,  l: 'metal3', t: 'M3 mesh' },
+    { id: 'ua0', s: [4], x: 327.3, y: 2, l: 'metal4', t: 'ua[0] vin_p' },
+    { id: 'ua1', s: [4], x: 283.6, y: 2, l: 'metal4', t: 'ua[1] vin_n', low: true },
+    { id: 'ua2', s: [4], x: 240.0, y: 2, l: 'metal4', t: 'ua[2] vout' },
+    { id: 'ua3', s: [4], x: 196.3, y: 2, l: 'metal4', t: 'ua[3] vbias_in', low: true },
+    { id: 'mos', s: [5], x: 188, y: 112, l: 'poly',   t: 'MOS decap, 3 × NMOS' },
+    { id: 'mom', s: [5], x: 188, y: 167, l: 'metal2', t: 'MOM decap, M1 to M4' },
+    { id: 'bias', s: [6], x: 262,   y: 56, l: 'poly', t: 'Bias generator', left: true },
+    { id: 'core', s: [6], x: 321.7, y: 69, l: 'poly', t: 'Amplifier core' },
+    { id: 'r1', s: [7], left: true, x: 289.4, y: 91, l: 'comp', t: 'PMOS mirror', xm: 'XM9 / XM10' },
+    { id: 'r2', s: [7], left: true, x: 289.4, y: 80, l: 'comp', t: 'PMOS cascodes', xm: 'XM2 / XM8' },
+    { id: 'r3', s: [7], left: true, x: 289.4, y: 69, l: 'comp', t: 'NMOS cascodes', xm: 'XM5 / XM4' },
+    { id: 'r4', s: [7], left: true, x: 289.4, y: 59, l: 'comp', t: 'Input pair', xm: 'XM7 / XM1' },
+    { id: 'r5', s: [7], left: true, x: 289.4, y: 47, l: 'comp', t: 'Tail', xm: 'XM3' }
   ];
 
-  /* per step: explode amount, lit groups, camera (theta, phi, radius m), target (GDS x, y, layer) */
+  /* per step (00 title, 01 numbers, then the layers): explode amount, lit groups, camera (theta, phi, radius m), target (GDS x, y, layer) */
   var STEP = [
+    { e: 0,    on: ALL,                              th: -40, ph: 62, r: 8.2, spin: true },
+    { e: 0.35, on: ALL,                              th: -36, ph: 63, r: 9.4, spin: true },
     { e: 1,    on: ALL,                              th: -32, ph: 64, r: 10.5, spin: true },
     { e: 0.55, on: ['m4', 'm3'],                     th: -20, ph: 54, r: 8.4, tg: [173, 170, 'metal3'] },
     { e: 0.35, on: ['m4', 'm3', 'm2'],               th: 6,   ph: 56, r: 4.0, tg: [262, 12, 'metal3'] },
@@ -153,7 +155,7 @@
       var st = STEP[cur];
       var secs = (now - t0) / 1000;
 
-      // layers: intro opens the chip over ~2 s, then follow the step
+      // layers ease toward the step's explode amount
       var k = reduce ? 1 : 0.06;
       explode += (st.e - explode) * k;
       if (Math.abs(st.e - explode) < 0.0005) explode = st.e;

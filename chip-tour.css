@@ -43,3 +43,21 @@
 @media (prefers-reduced-motion: reduce) {
   .tour-step { opacity: 1; }
 }
+
+/* title and headline numbers live inside the tour */
+.tour-steps { padding-top: 0; }
+.tour-intro { min-height: calc(100vh - 90px); }
+.tour-intro .back { margin-bottom: 18px; }
+.tour-intro h1 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 10px 0 16px; }
+.tour-intro .lead { color: var(--fg-muted); }
+.tour-cue { font-family: var(--mono); font-size: 0.75rem; color: var(--fg-dim); margin-top: 18px; }
+.tour-cue::after { content: " \2193"; }
+.tour-kpis { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: var(--radius); margin: 4px 0 16px; }
+.tour-kpis div { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.tour-kpis div:nth-child(odd) { border-right: 1px solid var(--line); }
+.tour-kpis div:nth-last-child(-n+2) { border-bottom: 0; }
+.tour-kpis span { display: block; font-size: 0.78rem; color: var(--fg-dim); margin-bottom: 4px; }
+.tour-kpis b { font-size: 1.35rem; font-weight: 600; color: var(--accent-alt); }
+@media (max-width: 860px) {
+  .tour-intro { min-height: 54vh; }
+}
