@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Telescopic Cascode Op Amp, GF180MCU &mdash; Ella Lewis</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="chip-tour.css">
 <noscript><style>
   /* JavaScript off: show everything immediately, no animation */
   .reveal{opacity:1!important;transform:none!important;filter:none!important}
@@ -42,6 +43,107 @@
       <div class="spec"><div class="k">GBW (2 pF)</div><div class="v">17 MHz</div></div>
       <div class="spec"><div class="k">Phase margin</div><div class="v">70&deg; / 87&deg;</div></div>
       <div class="spec"><div class="k">Offset &sigma;</div><div class="v">&asymp; 1.1 mV</div></div>
+    </div>
+  </section>
+
+
+  <section class="chip-tour" id="tour" aria-label="Layer by layer tour of the chip">
+    <div class="tour-stage">
+      <div class="tour-view" id="tourView" data-glb="images/opamp-chip.glb"><img src="images/opamp-3d-iso.png" alt="3D render of the submitted op amp layout"></div>
+      <ul class="tour-legend" id="tourLegend">
+        <li data-g="m4"><i style="background:#e0b440"></i>M4</li>
+        <li data-g="m3"><i style="background:#14b896"></i>M3</li>
+        <li data-g="m2"><i style="background:#e0306a"></i>M2</li>
+        <li data-g="m1"><i style="background:#3a78e0"></i>M1</li>
+        <li data-g="poly"><i style="background:#e0453c"></i>Poly</li>
+        <li data-g="active"><i style="background:#3fbf6f"></i>Active</li>
+        <li data-g="sub"><i style="background:#3a4651"></i>Substrate</li>
+        <li class="tour-scale">vertical scale exaggerated</li>
+      </ul>
+    </div>
+
+    <div class="tour-steps">
+      <article class="tour-step" data-step="0">
+        <span class="idx">00 / The tile</span>
+        <h3>The submitted GDS, layer by layer</h3>
+        <p>Silicon at the bottom, then active and poly for the transistors, then four metal layers. Everything here is extruded from the final GDS.</p>
+        <table class="spec-table">
+          <tr><td>Tile</td><td>1&times;2 analog, 346 &times; 325&nbsp;&micro;m</td></tr>
+          <tr><td>Process</td><td>GF180MCU, 3.3&nbsp;V</td></tr>
+          <tr><td>Layers</td><td>Active, Poly, M1 to M4</td></tr>
+          <tr><td>Analog pins</td><td>4</td></tr>
+        </table>
+      </article>
+
+      <article class="tour-step" data-step="1">
+        <span class="idx">01 / Power</span>
+        <h3>M3 and M4 power grid</h3>
+        <p>Tiny Tapeout brings VDPWR and VGND in on vertical M4 straps in the middle of the tile. Meshes on M3 and M4 spread them over the whole area, so every block is a short hop from both rails. The overlap between the two meshes also adds supply decoupling.</p>
+        <table class="spec-table">
+          <tr><td>Layers</td><td>M3, M4</td></tr>
+          <tr><td>Supply</td><td>3.3&nbsp;V</td></tr>
+          <tr><td>Grid capacitance</td><td>&asymp; 4.9&nbsp;pF</td></tr>
+        </table>
+      </article>
+
+      <article class="tour-step" data-step="2">
+        <span class="idx">02 / Pins</span>
+        <h3>Four analog pins</h3>
+        <p>The analog pads sit on the bottom edge on M4. Each drops to M3 and runs to the amplifier core or the bias generator.</p>
+        <table class="spec-table">
+          <tr><td>ua[0]</td><td>vin_p</td></tr>
+          <tr><td>ua[1]</td><td>vin_n</td></tr>
+          <tr><td>ua[2]</td><td>vout</td></tr>
+          <tr><td>ua[3]</td><td>vbias_in, 30&nbsp;&micro;A reference</td></tr>
+        </table>
+      </article>
+
+      <article class="tour-step" data-step="3">
+        <span class="idx">03 / Decoupling</span>
+        <h3>17.5&nbsp;pF on the supply</h3>
+        <p>Three NMOS capacitors use gate oxide for the most capacitance per area. Next to them, a MOM capacitor of interleaved fingers on M1 to M4 adds a little more, and the power grid adds the rest.</p>
+        <table class="spec-table">
+          <tr><td>MOS decap</td><td>12.1&nbsp;pF</td></tr>
+          <tr><td>Grid</td><td>4.9&nbsp;pF</td></tr>
+          <tr><td>MOM decap</td><td>0.5&nbsp;pF</td></tr>
+          <tr><td>Total</td><td>17.5&nbsp;pF</td></tr>
+        </table>
+      </article>
+
+      <article class="tour-step" data-step="4">
+        <span class="idx">04 / Bias</span>
+        <h3>Bias generator</h3>
+        <p>One external 30&nbsp;&micro;A reference comes in on ua[3]. A 4:1 mirror splits it into 7.5&nbsp;&micro;A branches that set the cascode bias voltages, and a 1:1 copy sets the tail current.</p>
+        <table class="spec-table">
+          <tr><td>Reference</td><td>30&nbsp;&micro;A</td></tr>
+          <tr><td>Branch current</td><td>7.5&nbsp;&micro;A</td></tr>
+          <tr><td>vbias_1 (PMOS cascodes)</td><td>1.62&nbsp;V</td></tr>
+          <tr><td>vbias_2 (NMOS cascodes)</td><td>1.82&nbsp;V</td></tr>
+        </table>
+      </article>
+
+      <article class="tour-step" data-step="5">
+        <span class="idx">05 / Core</span>
+        <h3>Amplifier core, five rows</h3>
+        <p>Each matched pair shares a row. The mirror and input pair are interdigitated ABBA with dummies at both ends, so gradients across the row cancel. PMOS rows sit in the n-well at the top.</p>
+        <table class="spec-table">
+          <tr><td>Rows, top down</td><td>Mirror, PMOS cascodes, NMOS cascodes, input pair, tail</td></tr>
+          <tr><td>Tail current</td><td>30&nbsp;&micro;A</td></tr>
+          <tr><td>DC gain</td><td>102&nbsp;dB</td></tr>
+          <tr><td>Offset &sigma; (Monte Carlo)</td><td>&asymp; 1.1&nbsp;mV</td></tr>
+        </table>
+      </article>
+
+      <article class="tour-step" data-step="6">
+        <span class="idx">06 / Submitted</span>
+        <h3>Back together</h3>
+        <p>DRC and LVS clean, checked post-layout, and submitted on the Tiny Tapeout GF26c shuttle.</p>
+        <table class="spec-table">
+          <tr><td>Power</td><td>75&nbsp;&micro;A, 0.25&nbsp;mW</td></tr>
+          <tr><td>GBW</td><td>17&nbsp;MHz at 2&nbsp;pF</td></tr>
+          <tr><td>Status</td><td>Submitted, GF26c</td></tr>
+        </table>
+      </article>
     </div>
   </section>
 
@@ -150,6 +252,7 @@
 
 <script src="scroll.js" defer></script>
 <script src="panzoom.js" defer></script>
+<script src="chip-tour.js" defer></script>
 
 </body>
 </html>
